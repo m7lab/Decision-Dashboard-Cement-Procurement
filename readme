@@ -1,0 +1,51 @@
+🏗️ Painel de Decisão Interativo: Aquisição de Cimento para Grandes Projetos
+Este repositório contém uma aplicação web interativa de página única e o relatório de pesquisa que a fundamenta, focados na otimização da aquisição de cimento para empreendimentos de construção de grande escala, especificamente um projeto de 192 apartamentos em Pará de Minas, Minas Gerais.
+
+O objetivo principal é transformar dados complexos de pesquisa em insights acionáveis, facilitando a tomada de decisão estratégica para gerentes de aquisição e equipes de engenharia.
+
+✨ Visão Geral do Projeto
+O "Painel de Decisão: Aquisição de Cimento" é uma ferramenta dinâmica que permite explorar e sintetizar informações críticas sobre fornecedores, tipos de cimento e considerações logísticas. Ele vai além do preço por saco, abordando o custo total de aquisição, que inclui logística, adequação do material e impacto no cronograma da obra.
+
+🚀 Funcionalidades Principais
+Visão Geral do Desafio: Entenda rapidamente a escala e o foco geográfico do projeto.
+
+Análise Comparativa de Fornecedores: Visualize e compare as capacidades de fornecedores atacadistas vs. varejistas através de gráficos interativos e descrições detalhadas.
+
+Comparativo de Tipos de Cimento: Explore as características e aplicações de diferentes tipos de cimento (CP V-ARI Premium, CP II-E-32, CP IV-32 RS) para escolher o material mais adequado à sua necessidade.
+
+Plano de Ação e Fluxo do Processo: Um guia claro e visual dos próximos passos recomendados para uma aquisição otimizada.
+
+🛠️ Tecnologias Utilizadas
+HTML5: Estrutura base da aplicação.
+
+Tailwind CSS: Framework CSS para estilização e responsividade.
+
+JavaScript (Vanilla JS): Lógica interativa, manipulação de dados e atualização dinâmica do conteúdo.
+
+Chart.js: Biblioteca JavaScript para criação de gráficos interativos (barras e radar).
+
+📂 Estrutura do Repositório
+index.html: O arquivo principal da aplicação web interativa.
+
+Cimento_barato_para_construcao.md: O relatório de pesquisa detalhado que serve como base para o painel.
+
+💡 Como Utilizar
+Para visualizar a aplicação interativa:
+
+Clone este repositório para sua máquina local.
+
+Abra o arquivo index.html em qualquer navegador web moderno.
+
+A aplicação é uma página única e não requer configuração de servidor.
+
+📄 Relatório de Pesquisa
+O relatório Cimento_barato_para_construcao.md oferece uma análise aprofundada do mercado local de Pará de Minas, avaliando fornecedores como ABC da Construção, João & José Depósitos de Construção e a Maxi Distribuidor. Ele também detalha os tipos de cimento e suas aplicações, além de considerações logísticas cruciais para grandes volumes.
+
+🤝 Contribuições
+Sinta-se à vontade para explorar, usar e adaptar este projeto. Se tiver sugestões ou melhorias, ficarei feliz em considerá-las!
+
+💖 Créditos
+Este projeto foi desenvolvido com o apoio e a inteligência artificial do Google Gemini, que auxiliou na análise de dados, na estruturação do relatório e na criação da aplicação web interativa.
+
+⚖️ Licença
+Este projeto está licenciado sob a Licença MIT. Veja o arquivo LICENSE para mais detalhes.

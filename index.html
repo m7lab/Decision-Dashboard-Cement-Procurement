@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Decisão: Aquisição de Cimento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Earthy Harmony -->
+    <!-- Application Structure Plan: A task-oriented dashboard structure with four main sections (Overview, Supplier Analysis, Cement Types, Recommendations) navigated by a sticky header. This non-linear structure allows the user (a procurement manager) to quickly access the information most relevant to their decision-making process, such as comparing supplier types or cement characteristics, rather than following the report's linear narrative. The goal is to facilitate comparison and support a decision, not just present a document. -->
+    <!-- Visualization & Content Choices:
+    - Key Metrics (HTML/CSS): Goal: Inform. Method: Large text cards. Justification: Highlights the project's scale immediately.
+    - Supplier Comparison (Chart.js Bar Chart): Goal: Compare. Method: Bar chart comparing Varejo vs. Atacado on key capabilities. Justification: Provides a quick, high-level visual summary of the core strategic choice.
+    - Supplier Details (HTML/CSS Tabs): Goal: Organize. Method: Interactive tabs showing/hiding supplier summaries. Justification: Manages information density and allows focused exploration.
+    - Cement Type Comparison (Chart.js Radar Chart): Goal: Compare. Method: Radar chart for multi-attribute comparison of cement types. Justification: Efficiently displays how different products balance multiple performance metrics (strength, speed, cost).
+    - Action Plan (HTML/CSS Flowchart): Goal: Organize. Method: Flexbox-based visual diagram. Justification: Clearly outlines the recommended steps in a more engaging way than a simple list.
+    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #343A40;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #D97706; /* Amber-600 */
+            border-bottom-color: #D97706;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #D97706; /* Amber-600 */
+            color: #FFFFFF;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-800">Análise de Aquisição de Cimento</h1>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#overview" class="nav-link font-medium pb-1">Visão Geral</a>
+                <a href="#suppliers" class="nav-link font-medium pb-1">Fornecedores</a>
+                <a href="#cement-types" class="nav-link font-medium pb-1">Tipos de Cimento</a>
+                <a href="#recommendations" class="nav-link font-medium pb-1">Recomendações</a>
+            </div>
+             <div class="md:hidden">
+                <select id="mobile-nav" class="bg-gray-200 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                    <option value="#overview">Visão Geral</option>
+                    <option value="#suppliers">Fornecedores</option>
+                    <option value="#cement-types">Tipos de Cimento</option>
+                    <option value="#recommendations">Recomendações</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="overview" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-amber-700">O Desafio: Cimento para 192 Apartamentos</h2>
+            <p class="text-center text-lg max-w-3xl mx-auto text-gray-600 mb-8">
+                Esta análise visa orientar a aquisição de cimento para um projeto de grande escala em Pará de Minas, MG. O objetivo é encontrar a solução mais econômica, o que envolve ir além do preço por saco e considerar a logística, o tipo de material e a confiabilidade do fornecedor.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="card p-6">
+                    <span class="text-5xl font-bold text-amber-600">192</span>
+                    <p class="text-xl font-semibold mt-2">Apartamentos</p>
+                    <p class="text-gray-500">Escala do Projeto</p>
+                </div>
+                <div class="card p-6">
+                    <span class="text-3xl font-bold text-amber-600">Pará de Minas, MG</span>
+                    <p class="text-xl font-semibold mt-2">Localização</p>
+                    <p class="text-gray-500">Foco Geográfico</p>
+                </div>
+                <div class="card p-6">
+                    <span class="text-5xl font-bold text-amber-600">Custo Total</span>
+                    <p class="text-xl font-semibold mt-2">Métrica Chave</p>
+                    <p class="text-gray-500">Preço + Logística + Qualidade</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="suppliers" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-amber-700">Análise de Fornecedores: Varejo vs. Atacado</h2>
+            <p class="text-center text-lg max-w-3xl mx-auto text-gray-600 mb-12">
+                Para um projeto desta magnitude, a escolha entre fornecedores locais de varejo e distribuidores atacadistas é uma decisão estratégica fundamental. Explore as opções e veja um comparativo de suas capacidades.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Opções de Fornecedores</h3>
+                    <div id="supplier-tabs" class="flex flex-wrap justify-center gap-2 mb-6">
+                        <button data-target="maxi" class="tab-button active text-sm font-semibold px-4 py-2 rounded-full bg-gray-200">Maxi Distribuidor (Atacado)</button>
+                        <button data-target="joao" class="tab-button text-sm font-semibold px-4 py-2 rounded-full bg-gray-200">João & José (Varejo)</button>
+                        <button data-target="abc" class="tab-button text-sm font-semibold px-4 py-2 rounded-full bg-gray-200">ABC da Construção</button>
+                    </div>
+
+                    <div id="maxi" class="tab-content active p-4 border-t">
+                        <h4 class="font-bold text-lg text-green-700">✔ Opção Mais Estratégica</h4>
+                        <p class="text-gray-600 mt-2">Especialista em distribuição de cimento em grande volume e atacadista oficial da Cimentos Liz. Oferece variedade de tipos de cimento e expertise logística, sendo a escolha ideal para negociação de preços competitivos e garantia de fornecimento contínuo.</p>
+                    </div>
+                    <div id="joao" class="tab-content p-4 border-t">
+                        <h4 class="font-bold text-lg text-yellow-600">⚠️ Potencial Limitado</h4>
+                        <p class="text-gray-600 mt-2">Vende cimento, mas sua capacidade de suprir grandes volumes e oferecer preços de atacado é incerta. Requer contato direto para verificar viabilidade, mas representa um risco logístico para a escala do projeto.</p>
+                    </div>
+                    <div id="abc" class="tab-content p-4 border-t">
+                        <h4 class="font-bold text-lg text-red-700">❌ Descartado</h4>
+                        <p class="text-gray-600 mt-2">Apesar de ser uma grande loja, foca exclusivamente em materiais de acabamento e <span class="font-bold">não comercializa cimento</span>. Não é uma opção para este projeto.</p>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Capacidades: Varejo vs. Atacado</h3>
+                    <div class="chart-container">
+                        <canvas id="supplierChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cement-types" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-amber-700">Comparativo dos Tipos de Cimento</h2>
+            <p class="text-center text-lg max-w-3xl mx-auto text-gray-600 mb-12">
+                A escolha do cimento correto pode otimizar o cronograma e garantir a durabilidade da obra. O "mais barato" é aquele que melhor se adequa à necessidade. Compare os tipos oferecidos pela Maxi Distribuidor.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                 <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Análise de Atributos</h3>
+                    <div class="chart-container" style="max-height: 450px; height: 400px;">
+                        <canvas id="cementRadarChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="card p-4">
+                        <h4 class="font-bold text-lg">CP V-ARI Premium</h4>
+                        <p class="text-sm text-gray-600"><strong>Foco:</strong> Rapidez. Ideal para acelerar o cronograma, pois possui alta resistência inicial. Reduz o tempo de cura e otimiza o uso de mão de obra e equipamentos.</p>
+                    </div>
+                     <div class="card p-4">
+                        <h4 class="font-bold text-lg">CP II-E-32</h4>
+                        <p class="text-sm text-gray-600"><strong>Foco:</strong> Versatilidade. Um produto tradicional com secagem rápida e boas resistências. Adequado para diversas fases da obra, oferecendo um bom equilíbrio entre custo e desempenho.</p>
+                    </div>
+                    <div class="card p-4">
+                        <h4 class="font-bold text-lg">CP IV-32 RS</h4>
+                        <p class="text-sm text-gray-600"><strong>Foco:</strong> Durabilidade. Com elevada resistência a sulfatos, é essencial para fundações e estruturas em ambientes agressivos, garantindo a longevidade da construção.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recommendations" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-amber-700">Recomendações e Próximos Passos</h2>
+             <p class="text-center text-lg max-w-3xl mx-auto text-gray-600 mb-12">
+                Com base na análise, a estratégia de aquisição deve ser focada e metódica. As recomendações abaixo formam um plano de ação para garantir a melhor relação custo-benefício para o projeto.
+            </p>
+            <div class="card p-8">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4">Plano de Ação</h3>
+                        <ol class="list-decimal list-inside space-y-4 text-gray-700">
+                            <li>
+                                <strong class="text-gray-900">Priorizar Distribuidores Atacadistas:</strong> Focar a negociação na <span class="font-semibold text-amber-700">Maxi Distribuidor</span> para obter o melhor preço, suporte logístico e garantia de fornecimento.
+                            </li>
+                            <li>
+                                <strong class="text-gray-900">Avaliação Técnica Interna:</strong> Colaborar com a equipe de engenharia para definir o mix ideal de tipos de cimento (ex: CP IV para fundações, CP V-ARI para lajes) para otimizar o cronograma e a qualidade.
+                            </li>
+                            <li>
+                                <strong class="text-gray-900">Obter Cotações Detalhadas:</strong> Solicitar propostas formais que incluam preço por volume, cronograma de entrega, condições de pagamento e especificações técnicas.
+                            </li>
+                            <li>
+                                <strong class="text-gray-900">Negociar Contrato Abrangente:</strong> Firmar um acordo de fornecimento que fixe preços e garanta a logística, minimizando riscos de atrasos e flutuações de custo.
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="md:w-1/2 mt-8 md:mt-0">
+                         <h3 class="text-2xl font-bold mb-4">Fluxo do Processo de Aquisição</h3>
+                         <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="bg-amber-600 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold text-lg">1</div>
+                                <div class="ml-4 p-3 bg-gray-100 rounded-lg flex-1">
+                                    <p class="font-semibold">Definição Técnica</p>
+                                    <p class="text-sm text-gray-600">Alinhar com engenharia os tipos de cimento necessários.</p>
+                                </div>
+                            </div>
+                            <div class="h-8 border-l-2 border-dashed border-amber-500 ml-5"></div>
+                             <div class="flex items-center">
+                                <div class="bg-amber-600 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold text-lg">2</div>
+                                <div class="ml-4 p-3 bg-gray-100 rounded-lg flex-1">
+                                    <p class="font-semibold">Contato com Fornecedores</p>
+                                    <p class="text-sm text-gray-600">Solicitar cotações (Maxi e outros, se necessário).</p>
+                                </div>
+                            </div>
+                            <div class="h-8 border-l-2 border-dashed border-amber-500 ml-5"></div>
+                             <div class="flex items-center">
+                                <div class="bg-amber-600 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold text-lg">3</div>
+                                <div class="ml-4 p-3 bg-gray-100 rounded-lg flex-1">
+                                    <p class="font-semibold">Análise e Negociação</p>
+                                    <p class="text-sm text-gray-600">Comparar custo total e negociar contrato.</p>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto p-4 text-center text-sm">
+            <p>&copy; 2025 Painel de Decisão de Projeto. Baseado no Relatório de Análise de Aquisição de Cimento.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // Mobile navigation
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.addEventListener('change', (e) => {
+                window.location.href = e.target.value;
+            });
+
+            // Supplier Tabs
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const target = button.dataset.target;
+
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Chart.js - Supplier Comparison
+            const supplierCtx = document.getElementById('supplierChart').getContext('2d');
+            new Chart(supplierCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Preço por Volume', 'Suporte Logístico', 'Variedade Especializada', 'Disponibilidade Imediata (Pequeno Vol.)'],
+                    datasets: [{
+                        label: 'Atacado (Ex: Maxi)',
+                        data: [9, 9, 8, 4],
+                        backgroundColor: 'rgba(217, 119, 6, 0.7)', // amber-600
+                        borderColor: 'rgba(217, 119, 6, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Varejo (Ex: João & José)',
+                        data: [4, 3, 3, 9],
+                        backgroundColor: 'rgba(107, 114, 128, 0.7)', // gray-500
+                        borderColor: 'rgba(107, 114, 128, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'Capacidade (0-10)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Comparativo de Capacidades de Fornecimento',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart.js - Cement Type Radar Chart
+            const cementCtx = document.getElementById('cementRadarChart').getContext('2d');
+            new Chart(cementCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Rapidez (Res. Inicial)', 'Durabilidade (Res. Sulfatos)', 'Versatilidade', 'Custo-Benefício Geral'],
+                    datasets: [{
+                        label: 'CP V-ARI Premium',
+                        data: [9, 5, 6, 7],
+                        fill: true,
+                        backgroundColor: 'rgba(239, 68, 68, 0.2)', // red-500
+                        borderColor: 'rgb(239, 68, 68)',
+                        pointBackgroundColor: 'rgb(239, 68, 68)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(239, 68, 68)'
+                    }, {
+                        label: 'CP II-E-32',
+                        data: [6, 6, 9, 8],
+                        fill: true,
+                        backgroundColor: 'rgba(34, 197, 94, 0.2)', // green-500
+                        borderColor: 'rgb(34, 197, 94)',
+                        pointBackgroundColor: 'rgb(34, 197, 94)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(34, 197, 94)'
+                    }, {
+                        label: 'CP IV-32 RS',
+                        data: [4, 9, 5, 6],
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)', // blue-500
+                        borderColor: 'rgb(59, 130, 246)',
+                        pointBackgroundColor: 'rgb(59, 130, 246)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(59, 130, 246)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            pointLabels: {
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                         title: {
+                            display: true,
+                            text: 'Perfil de Desempenho dos Cimentos',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.r !== null) {
+                                        label += context.parsed.r;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
